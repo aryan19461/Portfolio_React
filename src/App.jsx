@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import SectionDivider from './components/SectionDivider'
 import Publications from './components/Publications'
+import Sustainability from './components/Sustainability'
 
 export default function App() {
   const [active, setActive] = useState('home')
@@ -24,15 +25,23 @@ export default function App() {
       const el = document.getElementById(id)
       if (el) {
         e.preventDefault()
+        if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
         el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
     }
     document.addEventListener('click', handler)
-    return () => document.removeEventListener('click', handler)
+    const initialHash = window.location.hash.slice(1)
+    const frame = window.requestAnimationFrame(() => {
+      if (initialHash) document.getElementById(initialHash)?.scrollIntoView({ block: 'start' })
+    })
+    return () => {
+      window.cancelAnimationFrame(frame)
+      document.removeEventListener('click', handler)
+    }
   }, [])
 
   useEffect(() => {
-    const ids = ['home','about','education','projects','publications','contact']
+    const ids = ['home','about','education','projects','publications','sustainability','contact']
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id) })
     }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 })
@@ -53,7 +62,9 @@ export default function App() {
         <SectionDivider />
         <Projects />
         <SectionDivider />
-        <Publications/>
+        <Publications />
+        <SectionDivider />
+        <Sustainability />
         <SectionDivider />
         <Contact />
       </main>

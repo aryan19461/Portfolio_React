@@ -113,7 +113,7 @@ export default function Header() {
           </div>
 
           <p className="mt-4 max-w-xl text-slate-300">
-            I’m an M.Tech candidate specializing in Data Science & AI—crafting robust ML pipelines, clear insights, and production-grade UX.
+            I’m an M.Tech Computer Science graduate working at the intersection of Data Science, AI and responsible innovation—building practical solutions and exploring their potential for social impact.
           </p>
           {/* New Latest publication of medium */}
           <LatestPublicationChip fallback={{ title: 'Read my latest article on Medium', url: 'https://medium.com/@aryansingh19461' }} />
@@ -122,6 +122,7 @@ export default function Header() {
             <PrimaryButton href="#projects">
               View Projects <ArrowUpRight size={16} />
             </PrimaryButton>
+            <GhostButton href="#sustainability">SDGs & Social Impact</GhostButton>
             {PROFILE?.resume ? (
               <GhostButton href={PROFILE.resume} target="_blank" rel="noopener noreferrer">
                 View Résumé

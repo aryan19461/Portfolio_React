@@ -41,6 +41,7 @@ export const dataAnalysisProjects = [
 export const mlProjects = [
   {
     title: 'Deepfake Detection (CNN)',
+    sdgs: [9, 16],
     desc: 'Real-time deepfake classifier with webcam capture, fine‑tuned CNN, and polished Flask UI.',
     tags: ['Python', 'Keras', 'Flask', 'OpenCV'],
     link: 'https://github.com/aryan19461/DeepFake-Detection-V1',
@@ -54,6 +55,7 @@ export const mlProjects = [
 
   {
     title: 'DataSet Analyzer',
+    sdgs: [9],
     desc: 'Automated data analysis tool with profiling, visualizations, and insights.',
     tags: ['Python', 'Keras', 'Flask', 'HTML-JS-CSS'],
     link: 'https://github.com/aryan19461/Datasets_Analyzer',
@@ -83,6 +85,7 @@ export const  webProjects = [
 
   {
     title: 'Modern BlackBoard',
+    sdgs: [4],
     desc: 'A modern blackboard.',
     tags: ['HTML','JS', 'CSS', 'UI/UX'],
     link: 'https://github.com/aryan19461/ModernBlackBoard',

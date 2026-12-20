@@ -11,7 +11,7 @@ export default function About() {
       <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <motion.div variants={fadeUp} className="rounded-2xl border border-white/10 bg-white/5 p-6">
           <p className="text-slate-300">
-            Detail-oriented M.Tech graduate proficient in Python,Java, C++, SQL, and Power BI, seeking to leverage analytical skills to deliver impactful data-driven solutions.  
+            I am an M.Tech Computer Science graduate, AI researcher and former Assistant Professor with experience in data analytics, Python, SQL and Power BI. My work brings together practical technology, accessible education and responsible AI, with a particular interest in digital trust and sustainable development.
           </p>
         </motion.div>
         <motion.div variants={fadeUp} className="rounded-2xl border border-white/10 bg-white/5 p-6">

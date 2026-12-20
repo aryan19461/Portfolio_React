@@ -10,6 +10,7 @@ export default function Navbar({ active }) {
     { id: 'education', label: 'Education' },
     { id: 'projects', label: 'Projects' },
     { id: 'publications', label: 'Research' },
+    { id: 'sustainability', label: 'SDGs' },
     { id: 'contact', label: 'Contact' },
   ]
 
@@ -23,10 +24,10 @@ export default function Navbar({ active }) {
               X
             </span>
           </a>
-        <ul className="relative hidden items-center gap-6 md:flex">
+        <ul className="relative hidden items-center gap-4 xl:flex">
           {links.map((l) => (
             <li key={l.id} className="relative">
-              <a href={`#${l.id}`} className="peer text-sm text-slate-300 transition-colors hover:text-white">
+              <a href={`#${l.id}`} aria-current={active === l.id ? 'location' : undefined} className="peer text-sm text-slate-300 transition-colors hover:text-white">
                 {l.label}
               </a>
               {active === l.id && (
@@ -37,7 +38,7 @@ export default function Navbar({ active }) {
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <SocialBar compact />
+          <div className="hidden sm:block"><SocialBar compact /></div>
           {SOCIAL.resume && (
             <a
               href={SOCIAL.resume}
@@ -50,6 +51,17 @@ export default function Navbar({ active }) {
             </a>
           )}
         </div>
+      </nav>
+      <nav aria-label="Section navigation" className="mx-auto max-w-6xl overflow-x-auto border-t border-white/10 px-4 xl:hidden">
+        <ul className="flex w-max items-center gap-5 py-2">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} aria-current={active === l.id ? 'location' : undefined} className={`whitespace-nowrap text-sm ${active === l.id ? 'font-semibold text-cyan-300' : 'text-slate-300 hover:text-white'}`}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </div>
   )

@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
+import SdgBadges from './SdgBadges'
 import { fadeUp, stagger } from '../lib/animations'
 import { ExternalLink } from 'lucide-react'
 
 const conferences = [
   {
     title: 'Comprehensive Survey of Deepfake Detection Models: From CNNs to Transformers',
+    sdgs: [9, 16],
     venue: 'ICASET Conference',
     year: '2025',
     status: 'Published',
@@ -13,6 +15,7 @@ const conferences = [
   },
   {
     title: 'Harnessing Artificial Intelligence to Measure the Effectiveness of Adaptive Learning Models',
+    sdgs: [4],
     venue: 'ICTCS Conference',
     year: '2025',
     status: 'Published',
@@ -23,6 +26,7 @@ const conferences = [
 const publications = [
   {
     title: 'Generalizable Deepfake Detection with Keras CNNs and Explainable Gradio-Based Interfaces',
+    sdgs: [9, 16],
     venue: 'Journal Submission',
     year: '2026',
     status: 'Under Review',
@@ -62,11 +66,12 @@ export default function Publications() {
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm text-slate-300">
-                  Status: {item.statunpms}
+                  Status: {item.status}
                 </p>
+                <SdgBadges goals={item.sdgs} />
               </div>
 
-              <a
+              {item.link !== '#' && <a
                 href={item.link}
                 className="text-slate-300 hover:text-white"
                 target="_blank"
@@ -74,7 +79,7 @@ export default function Publications() {
                 aria-label="Open publication"
               >
                 <ExternalLink size={18} />
-              </a>
+              </a>}
             </div>
           </motion.article>
         ))}

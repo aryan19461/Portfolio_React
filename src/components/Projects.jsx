@@ -1,6 +1,7 @@
 // src/components/Projects.jsx
 import { motion } from 'framer-motion'
 import SectionHeader from './SectionHeader'
+import SdgBadges from './SdgBadges'
 import { dataAnalysisProjects, mlProjects, webProjects } from '../data/projects'
 import { ExternalLink } from 'lucide-react'
 import { fadeUp, stagger, hoverLift } from '../lib/animations'
@@ -29,7 +30,7 @@ export default function Projects() {
 
       {/* Tabs with animated pill */}
       <div
-        className="relative mb-6 inline-flex rounded-xl border border-white/10 bg-white/5 p-1"
+        className="relative mb-6 inline-flex max-w-full flex-wrap rounded-xl border border-white/10 bg-white/5 p-1"
         role="tablist"
         aria-label="Project Categories"
       >
@@ -82,6 +83,7 @@ export default function Projects() {
                 </a>
               </div>
               <p className="mt-2 text-sm text-slate-300">{p.desc}</p>
+              <SdgBadges goals={p.sdgs} />
               <div className="mt-3 flex flex-wrap gap-2">
                 {p.tags.map((t) => (
                   <span
